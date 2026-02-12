@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package order.v1;
+
+option go_package = "gen/order;orderpb";
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrder (GetOrderRequest) returns (GetOrderResponse);
+  rpc ListOrdersByUser (ListOrdersByUserRequest) returns (ListOrdersByUserResponse);
+}
+
+message CreateOrderRequest {
+  string user_id = 1;
+  string product_name = 2;
+  int32 quantity = 3;
+  double price = 4;
+  string idempotency_key = 5;
+}
+
+message CreateOrderResponse {
+  string order_id = 1;
+  string status = 2;
+}
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message GetOrderResponse {
+  string order_id = 1;
+  string user_id = 2;
+  string product_name = 3;
+  int32 quantity = 4;
+  double price = 5;
+  string status = 6;
+  int64 created_at = 7;
+}
+
+message ListOrdersByUserRequest {
+  string user_id = 1;
+}
+
+message ListOrdersByUserResponse {
+  repeated GetOrderResponse orders = 1;
+}
